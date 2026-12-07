@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Ask My Data · One question. Three ways to count sales.</title><style>:root{--bg:#f4f4ec;--grid:#d6ded2;--paper:#fffef9;--tint:#f5f6ef;--bar:#edefe6;--ink:#1f302b;--ink2:#546860;--edge:#acb9ae;--line:#d6dfd4;--g:#086d52;--mint:#e1f3e6;--red:#aa4123;--orange:#fce7d8;--gold:#875611;--sand:#fff0cf;--mono:ui-monospace,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color-scheme:light}
+html.dark{--bg:#0e1916;--grid:#243832;--paper:#182621;--tint:#1b2e28;--bar:#21372f;--ink:#f4f6ed;--ink2:#b3c8bd;--edge:#637f73;--line:#385048;--g:#82e4b8;--mint:#214b38;--red:#ffaf89;--orange:#492e21;--gold:#ffd081;--sand:#493820;color-scheme:dark}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{background:radial-gradient(var(--grid) 1px,transparent 1px) 0 0/12px 12px,var(--bg);color:var(--ink);margin:0;font:15px/1.5 var(--sans);overflow-wrap:anywhere}
+header,main{width:min(1088px,94%);margin:auto}
+header,.brand,.row,nav,.chrome,.dots,.hero,footer,.toolbar,.group,.spread{display:flex;align-items:center;gap:10px;min-width:0}
+header,.spread,.chrome,footer,.toolbar,.hero{justify-content:space-between}
+.row,.group,.spread,.toolbar,footer{flex-wrap:wrap}
+header{height:72px}.brand{font:700 20px var(--mono);letter-spacing:-1px}.brand i{font:700 18px/32px var(--mono);background:#086d52;color:white;padding:0 7px;border-radius:6px}nav{gap:7px}
+main{background:var(--paper);border:1px solid var(--ink);border-radius:14px;box-shadow:4px 5px #21383130;overflow:hidden;margin-bottom:30px}
+button,input,textarea,select{font:600 13px/1.45 var(--mono);color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:6px;min-width:0;max-width:100%;padding:8px 12px}
+button,select,summary{cursor:pointer}button:hover:not(:disabled),button.active{border-color:var(--g);color:var(--g);background:var(--mint)}
+button:disabled{cursor:default;opacity:.48}
+.primary,button[aria-pressed=true]{background:var(--g);color:var(--paper);border-color:var(--g)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+#theme{font-size:20px;padding:3px 8px;background:none;border:none}input,textarea{width:100%;font-weight:400;font-size:14px}textarea{resize:vertical;line-height:1.65;tab-size:2}
+label{display:block;color:var(--ink2);font:600 12px/1.6 var(--mono);min-width:0}
+label input,label textarea,label select{display:block;margin-top:5px}
+.chrome,footer{font:12px var(--mono);background:var(--bar);color:var(--ink2);padding:0 20px}.chrome{height:37px;border-bottom:1px solid var(--edge)}
+.dots{gap:7px;width:72px}.dots i{width:11px;height:11px;border-radius:50%;background:#f16e56}.dots i+i{background:#efb64d}.dots i:last-child{background:#58bd77}
+.live{color:var(--g);font-size:11px;letter-spacing:.7px}.hero{background:linear-gradient(115deg,var(--paper) 56%,var(--tint));padding:14px 44px;min-height:175px}.intro{width:65%}.prompt,.hero p,small,.muted,.label,.pill,pre,code,.num,summary,.fine{font-family:var(--mono)}
+.prompt,.hero p{font-size:14px;color:var(--ink2)}.prompt b{color:var(--g)}.prompt:after{content:"";display:inline-block;width:8px;height:14px;vertical-align:middle;margin-left:6px;background:var(--g)}
+h1,h2,h3,p{margin:0}h1{font-size:0;color:var(--g);margin:12px 0 7px}h1 svg{width:100%;max-width:495px}.art{width:30%;max-width:292px}
+.toolbar{background:var(--tint);border-block:1px solid var(--line);padding:12px 40px}
+section{padding:23px 40px}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}.split>*{min-width:0}
+small,.muted,.label,.pill,.fine{color:var(--ink2);font-size:12px;line-height:1.55}.label{text-transform:uppercase;letter-spacing:.6px;font-weight:600}.pill{display:inline-block;font-weight:650;border-radius:4px;padding:3px 7px;background:var(--bar)}
+.good{color:var(--g)}.bad{color:var(--red)}.warn{color:var(--gold)}.pill.good,.positive{background:var(--mint)}.pill.bad,.negative,#error{background:var(--orange)}.pill.warn{background:var(--sand)}
+h2{font-size:26px;letter-spacing:-.8px;line-height:1.23}h3{font-size:17px;letter-spacing:-.3px}
+.box{padding:17px 19px;border:1px solid var(--line);border-radius:8px;min-width:0}.soft{background:var(--tint)}
+.line{border-top:1px solid var(--line);padding:12px 0}.rule{border-top:1px dashed var(--edge);padding:15px 0}
+.stack>*+*{margin-top:13px}.tiny{font-size:11px;padding:5px 8px}.num{font-weight:700;letter-spacing:-1px;font-size:28px;line-height:1.35}
+pre{font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:14px;margin:10px 0;max-height:340px;overflow:auto}
+summary{font-weight:600;font-size:13px}details p{color:var(--ink2);margin:10px 0;max-width:80ch}#help{padding:16px 0;margin:0 40px;border-top:1px solid var(--line)}footer{min-height:41px;padding:12px 40px;border-top:1px solid var(--line)}
+#error{color:var(--red);padding:12px 40px;font-weight:600}
+.bar{height:10px;background:var(--bar);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}td,th{border-bottom:1px solid var(--line);padding:10px 6px}th{color:var(--ink2);font:600 12px var(--mono)}.scroll{overflow:auto}
+@media(max-width:850px){.hero,.toolbar,section,footer,#error{padding-inline:20px}#help{margin-inline:20px}.split{gap:15px}.hero p{font-size:12px}}
+@media(max-width:690px){header{height:auto;min-height:58px;gap:4px;padding:10px 0;flex-wrap:wrap}.brand{font-size:15px;gap:5px}.brand i{font-size:14px;line-height:24px;padding:0 5px}nav{gap:4px}nav button,#theme{padding:6px;font-size:11px}#theme{font-size:17px}.chrome{font-size:10px;padding-inline:12px;height:30px}.dots{gap:4px;width:50px}.dots i{width:8px;height:8px}.live{font-size:9px}.hero{padding:14px;min-height:120px;gap:5px}.hero p{font:11px/1.4 var(--sans)}.intro{width:65%}.art{width:34%}.prompt{font-size:10px}.prompt:after{height:10px;width:6px}h1{margin:9px 0 6px}.toolbar,footer,section,#error{padding:13px}#help{margin-inline:13px}.split{grid-template-columns:1fr}.box{padding:13px}h2{font-size:22px}.num{font-size:23px}footer,small,.fine,.muted,.pill{font-size:11px}button,input,textarea,select{font-size:12px;padding:8px}.row,.toolbar,.group,.spread{gap:7px}table{font-size:13px}td,th{padding:8px 4px}}
+@media(max-width:400px){.brand i{display:none}.brand{font-size:14px}.chrome{font-size:9px}.toolbar .group{gap:4px}nav button{font-size:10px}}
+.ask input{flex:1;min-width:165px;padding:13px 15px;font-size:16px}.ask button{padding:13px 18px}.answer{margin-top:22px;border-top:1px solid var(--line);padding-top:20px;grid-template-columns:1.1fr 1fr}.big{font:700 47px/1.2 var(--mono);letter-spacing:-2.5px;color:var(--g)}.bars{padding:14px 0}.bars .row{justify-content:space-between;margin:12px 0 6px}.bars .bar{height:14px}.bars .bar i{background:repeating-linear-gradient(to right,var(--g) 0 11px,var(--paper) 11px 13px)}.choose{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.choose button{text-align:left;padding:16px}.choose small{display:block;margin-top:8px;font-weight:400}#result pre{font-size:13px;line-height:1.75;background:var(--paper)}#presets button{font-weight:400}.empty{padding:28px 0}.note{font-size:14px;color:var(--ink2)}
+@media(max-width:690px){.answer,.choose{grid-template-columns:1fr}.big{font-size:38px}.ask input{flex-basis:100%;font-size:14px}.ask button{padding:9px 12px}.choose button{padding:11px}}
+</style></head>
+<body><header><div class="brand"><i>&gt;_</i>Ask My Data</div>
+<nav><button id="theme" aria-label="Switch color theme">◐</button><button id="export">↓ Results JSON</button><button class="primary" id="action">Import CSV</button></nav></header>
+<main><div class="chrome"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span>ask-my-data / v0.1.0</span><span class="live">● OFFLINE</span></div>
+<div class="hero"><div class="intro"><div class="prompt"><b>~ ❯</b> query orders.csv</div><h1><svg viewBox="0 0 60 9" role="img" aria-label="Ask My Data" shape-rendering="crispEdges"><defs><path id="pixel" d="M1 0h1v1h-1ZM2 0h1v1h-1ZM3 0h1v1h-1ZM0 1h1v1h-1ZM1 1h1v1h-1ZM3 1h1v1h-1ZM4 1h1v1h-1ZM0 2h1v1h-1ZM1 2h1v1h-1ZM3 2h1v1h-1ZM4 2h1v1h-1ZM0 3h1v1h-1ZM1 3h1v1h-1ZM2 3h1v1h-1ZM3 3h1v1h-1ZM4 3h1v1h-1ZM0 4h1v1h-1ZM1 4h1v1h-1ZM3 4h1v1h-1ZM4 4h1v1h-1ZM0 5h1v1h-1ZM1 5h1v1h-1ZM3 5h1v1h-1ZM4 5h1v1h-1ZM0 6h1v1h-1ZM1 6h1v1h-1ZM3 6h1v1h-1ZM4 6h1v1h-1ZM7 2h1v1h-1ZM8 2h1v1h-1ZM9 2h1v1h-1ZM10 2h1v1h-1ZM6 3h1v1h-1ZM7 3h1v1h-1ZM7 4h1v1h-1ZM8 4h1v1h-1ZM9 4h1v1h-1ZM9 5h1v1h-1ZM10 5h1v1h-1ZM6 6h1v1h-1ZM7 6h1v1h-1ZM8 6h1v1h-1ZM9 6h1v1h-1ZM12 0h1v1h-1ZM13 0h1v1h-1ZM12 1h1v1h-1ZM13 1h1v1h-1ZM12 2h1v1h-1ZM13 2h1v1h-1ZM15 2h1v1h-1ZM16 2h1v1h-1ZM12 3h1v1h-1ZM13 3h1v1h-1ZM14 3h1v1h-1ZM15 3h1v1h-1ZM12 4h1v1h-1ZM13 4h1v1h-1ZM14 4h1v1h-1ZM12 5h1v1h-1ZM13 5h1v1h-1ZM14 5h1v1h-1ZM15 5h1v1h-1ZM12 6h1v1h-1ZM13 6h1v1h-1ZM15 6h1v1h-1ZM16 6h1v1h-1ZM21 0h1v1h-1ZM25 0h1v1h-1ZM21 1h1v1h-1ZM22 1h1v1h-1ZM24 1h1v1h-1ZM25 1h1v1h-1ZM21 2h1v1h-1ZM22 2h1v1h-1ZM23 2h1v1h-1ZM24 2h1v1h-1ZM25 2h1v1h-1ZM21 3h1v1h-1ZM23 3h1v1h-1ZM25 3h1v1h-1ZM21 4h1v1h-1ZM25 4h1v1h-1ZM21 5h1v1h-1ZM25 5h1v1h-1ZM21 6h1v1h-1ZM25 6h1v1h-1ZM27 2h1v1h-1ZM28 2h1v1h-1ZM30 2h1v1h-1ZM31 2h1v1h-1ZM27 3h1v1h-1ZM28 3h1v1h-1ZM30 3h1v1h-1ZM31 3h1v1h-1ZM27 4h1v1h-1ZM28 4h1v1h-1ZM30 4h1v1h-1ZM31 4h1v1h-1ZM28 5h1v1h-1ZM29 5h1v1h-1ZM30 5h1v1h-1ZM31 5h1v1h-1ZM30 6h1v1h-1ZM31 6h1v1h-1ZM27 7h1v1h-1ZM28 7h1v1h-1ZM29 7h1v1h-1ZM30 7h1v1h-1ZM36 0h1v1h-1ZM37 0h1v1h-1ZM38 0h1v1h-1ZM39 0h1v1h-1ZM36 1h1v1h-1ZM37 1h1v1h-1ZM39 1h1v1h-1ZM40 1h1v1h-1ZM36 2h1v1h-1ZM37 2h1v1h-1ZM39 2h1v1h-1ZM40 2h1v1h-1ZM36 3h1v1h-1ZM37 3h1v1h-1ZM39 3h1v1h-1ZM40 3h1v1h-1ZM36 4h1v1h-1ZM37 4h1v1h-1ZM39 4h1v1h-1ZM40 4h1v1h-1ZM36 5h1v1h-1ZM37 5h1v1h-1ZM39 5h1v1h-1ZM40 5h1v1h-1ZM36 6h1v1h-1ZM37 6h1v1h-1ZM38 6h1v1h-1ZM39 6h1v1h-1ZM43 2h1v1h-1ZM44 2h1v1h-1ZM45 2h1v1h-1ZM45 3h1v1h-1ZM46 3h1v1h-1ZM43 4h1v1h-1ZM44 4h1v1h-1ZM45 4h1v1h-1ZM46 4h1v1h-1ZM42 5h1v1h-1ZM43 5h1v1h-1ZM45 5h1v1h-1ZM46 5h1v1h-1ZM43 6h1v1h-1ZM44 6h1v1h-1ZM45 6h1v1h-1ZM46 6h1v1h-1ZM49 0h1v1h-1ZM50 0h1v1h-1ZM49 1h1v1h-1ZM50 1h1v1h-1ZM48 2h1v1h-1ZM49 2h1v1h-1ZM50 2h1v1h-1ZM51 2h1v1h-1ZM52 2h1v1h-1ZM49 3h1v1h-1ZM50 3h1v1h-1ZM49 4h1v1h-1ZM50 4h1v1h-1ZM49 5h1v1h-1ZM50 5h1v1h-1ZM50 6h1v1h-1ZM51 6h1v1h-1ZM52 6h1v1h-1ZM55 2h1v1h-1ZM56 2h1v1h-1ZM57 2h1v1h-1ZM57 3h1v1h-1ZM58 3h1v1h-1ZM55 4h1v1h-1ZM56 4h1v1h-1ZM57 4h1v1h-1ZM58 4h1v1h-1ZM54 5h1v1h-1ZM55 5h1v1h-1ZM57 5h1v1h-1ZM58 5h1v1h-1ZM55 6h1v1h-1ZM56 6h1v1h-1ZM57 6h1v1h-1ZM58 6h1v1h-1Z"/><pattern id="scan" width="1" height=".333" patternUnits="userSpaceOnUse"><path d="M0 0h1v.09H0Z" fill="white" opacity=".24"/></pattern></defs><use href="#pixel" x=".32" y=".4" fill="currentColor" opacity=".2"/><use href="#pixel" fill="currentColor"/><use href="#pixel" fill="url(#scan)"/></svg></h1><p>One question. Three ways to count sales.</p></div><svg viewBox="0 0 110 61" class="art" aria-hidden="true" shape-rendering="crispEdges"><path d="M7 56h98v2h-98Z" fill="#667b6e" stroke="none" stroke-width="0"/><path d="M13 58h87v1h-87Z" fill="#98a49a" stroke="none" stroke-width="0"/><path d="M8 15h7v1h-7Z" fill="#56b98b" stroke="none" stroke-width="0"/><path d="M11 12h1v7h-1Z" fill="#56b98b" stroke="none" stroke-width="0"/><path d="M96 10h7v1h-7Z" fill="#ed8450" stroke="none" stroke-width="0"/><path d="M99 7h1v7h-1Z" fill="#ed8450" stroke="none" stroke-width="0"/><path d="M88 23h7v1h-7Z" fill="#56b98b" stroke="none" stroke-width="0"/><path d="M91 20h1v7h-1Z" fill="#56b98b" stroke="none" stroke-width="0"/><path d="M19 6h7v1h-7Z" fill="#ed8450" stroke="none" stroke-width="0"/><path d="M22 3h1v7h-1Z" fill="#ed8450" stroke="none" stroke-width="0"/><path d="M31 10h54v43h-54Z" fill="#928d7e" stroke="#233933" stroke-width="1.5"/><path d="M27 7h54v43h-54Z" fill="#fff8db" stroke="#233933" stroke-width="1.5"/><path d="M30 10h48v33h-48Z" fill="#233933" stroke="none" stroke-width="0"/><path d="M31 11h46v31h-46Z" fill="#164d3e" stroke="none" stroke-width="0"/><path d="M31 46h5v1h-5Z" fill="#56b98b" stroke="none" stroke-width="0"/><path d="M71 46h6v1h-6Z" fill="#233933" stroke="none" stroke-width="0"/><path d="M31 50h47v3h-47Z" fill="#d3c9ac" stroke="#233933" stroke-width="1"/><path d="M35 28h5v6h-5Z" fill="#56b98b" stroke="none" stroke-width="0"/><path d="M43 23h5v11h-5Z" fill="#adf4c9" stroke="none" stroke-width="0"/><path d="M51 26h5v8h-5Z" fill="#f8be66" stroke="none" stroke-width="0"/><path d="M59 18h5v16h-5Z" fill="#56b98b" stroke="none" stroke-width="0"/><path d="M67 14h5v20h-5Z" fill="#adf4c9" stroke="none" stroke-width="0"/><path d="M33 35h44v1h-44Z" fill="#fff8db" stroke="none" stroke-width="0"/><path d="M32 13h13v1h-13Z" fill="#56b98b" stroke="none" stroke-width="0"/><path d="M15 47v-11m0 9h-4v-4h-3v-3m7 7h4v-5h3v-3" fill="none" stroke="#233933" stroke-width="3"/><path d="M15 47v-11m0 9h-4v-4h-3v-3m7 7h4v-5h3v-3" fill="none" stroke="#56b98b" stroke-width="1.5"/><path d="M10 47h10v8h-10Z" fill="#ed8450" stroke="#233933" stroke-width="1.5"/><path d="M9 46h12v2h-12Z" fill="#f8be66" stroke="#233933" stroke-width="1"/><path d="M76 52h10v3h-10Z" fill="#f8be66" stroke="#233933" stroke-width="1"/><path d="M76 49h10v3h-10Z" fill="#f8be66" stroke="#233933" stroke-width="1"/><path d="M76 46h10v3h-10Z" fill="#f8be66" stroke="#233933" stroke-width="1"/><path d="M86 52h10v3h-10Z" fill="#f8be66" stroke="#233933" stroke-width="1"/><path d="M86 49h10v3h-10Z" fill="#f8be66" stroke="#233933" stroke-width="1"/><path d="M86 46h10v3h-10Z" fill="#f8be66" stroke="#233933" stroke-width="1"/><path d="M86 43h10v3h-10Z" fill="#f8be66" stroke="#233933" stroke-width="1"/><path d="M86 40h10v3h-10Z" fill="#f8be66" stroke="#233933" stroke-width="1"/><path d="M86 37h10v3h-10Z" fill="#f8be66" stroke="#233933" stroke-width="1"/><path d="M92 52h10v3h-10Z" fill="#f8be66" stroke="#233933" stroke-width="1"/><path d="M92 49h10v3h-10Z" fill="#f8be66" stroke="#233933" stroke-width="1"/><path d="M30 53h39v3h-39Z" fill="#d3c9ac" stroke="#233933" stroke-width="1"/></svg></div>
+<div id="error" role="alert" hidden></div>
+<div class="toolbar"><div class="group"><span class="pill good" id="source">Sample orders</span><span class="fine" id="asof"></span></div><div class="group"><button id="reset" class="tiny">Load sample</button><button id="csv" class="tiny">↓ Sample CSV</button><select id="role" aria-label="Analysis scope"><option value="analyst">Analyst · All regions</option><option value="north">Manager · North only</option></select></div></div>
+<section class="stack">
+<div class="row ask"><input id="question" aria-label="Question" value="What were our net sales last month?" maxlength="180"><button class="primary" id="run">Run query ↵</button></div>
+<div id="presets" class="group"><button class="tiny">Sales last month</button><button class="tiny">North payments last month</button><button class="tiny">Order value in 2026-10</button></div>
+<div id="result" aria-live="polite"></div>
+</section>
+<input id="file" type="file" accept=".csv" hidden>
+<script type="text/plain" id="sample">id,date,region,ordered,paid,refund
+O01,2026-10-06,North,4200,4000,200
+O02,2026-10-14,West,3000,2700,50
+O03,2026-10-20,North,5500,5000,150
+O04,2026-10-27,West,5000,4300,400
+O05,2026-11-03,North,4500,4100,300
+O06,2026-11-08,West,3000,2700,200
+O07,2026-11-16,North,6000,5600,700
+O08,2026-11-22,North,3000,2700,800
+O09,2026-11-26,West,5100,4700,500
+O10,2026-12-01,West,1200,1200,0
+</script>
+
+<details id="help"><summary>How the numbers work</summary><p>Use one metric, one month and optionally North or West. “Last month” is relative to the latest date in the data. The reference date is shared across roles. All figures use the order date, with related payments and refunds attributed to that date. No matching rows means unknown sales.</p>
+<p>The offline page uses a constrained English parser and a local JavaScript evaluator. The CLI executes the same plan in SQLite with parameterized values and read-only queries. Role selection demonstrates filtering. Anyone holding the CSV can inspect it, so use anonymized data.</p>
+<p>Use the sample CSV format with unique IDs, ISO dates, North or West and nonnegative whole USD amounts. Up to 10,000 rows and 1 MiB. No quoted fields. Imported rows stay in this tab. The result export includes aggregates, SQL and parameters.</p>
+<p>PolyForm Noncommercial 1.0.0 · Commercial use requires separate permission.</p></details>
+<footer><span>Ask My Data · v0.1.0</span><span>No uploads · No API key</span></footer></main><script>'use strict';
+const Sales=(()=>{
+  const metrics={ordered:['Order value','All order amounts, including unpaid balances.','ordered'],
+    paid:['Payments','Payments received before refunds.','paid'],net:['Net sales','Payments received minus refunds.','paid - refund']};
+  const fields='id,date,region,ordered,paid,refund';
+  function parse(raw){
+    const lines=raw.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+    if(lines.shift()!==fields||!lines.length||lines.length>10000)throw Error('Use the sample CSV header and 1–10,000 rows.');
+    const seen=new Set();
+    return lines.map((line,i)=>{
+      const cells=line.split(','),[id,date,region,...nums]=cells;
+      const d=new Date(date+'T00:00:00Z');
+      if(cells.length!==6||!/^[a-z0-9_-]{1,64}$/i.test(id)||seen.has(id)||
+        !/^20\d\d-\d\d-\d\d$/.test(date)||!Number.isFinite(+d)||d.toISOString().slice(0,10)!==date||
+        !['North','West'].includes(region)||!nums.every(n=>/^\d{1,9}$/.test(n)))throw Error('Invalid order or duplicate ID on line '+(i+2)+'.');
+      seen.add(id);
+      const [ordered,paid,refund]=nums.map(Number);
+      if(paid>ordered||refund>paid)throw Error('Expected refund ≤ paid ≤ ordered on line '+(i+2)+'.');
+      return {id,date,region,ordered,paid,refund};
+    });
+  }
+  function shift(month,delta){const d=new Date(month+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+delta);return d.toISOString().slice(0,7);}
+  function plan(rows,question,role='analyst',choice=null){
+    if(!['analyst','north'].includes(role))throw Error('Choose a valid role.');
+    if(typeof question!=='string'||question.length>180)throw Error('Ask one short sales question.');
+    const q=question.toLowerCase().replace(/[?.,!]/g,' ').replace(/\s+/g,' ').trim();
+    const tokens=q.split(' ');
+    const dates=q.match(/\b20\d\d-(?:0[1-9]|1[012])\b/g)||[];
+    const allowed='what was were is are our the how much did we make in for by region north west all regions total show me give last this month previous sales revenue orders order ordered value payments paid gross net after refunds before from during'.split(' ');
+    if(!/\b(sales|revenue|order|orders|ordered|paid|payments)\b/.test(q)||tokens.some(t=>!allowed.includes(t)&&!dates.includes(t)))
+      throw Error('Try “Net sales last month by region” or “North payments in 2026-11”. Use a single month.');
+    const last=/\b(last|previous) month\b/.test(q),current=q.includes('this month');
+    if(dates.length+Number(last)+Number(current)!==1)throw Error('Specify one month, such as 2026-11, last month or this month.');
+    const north=tokens.includes('north'),west=tokens.includes('west');
+    if((north&&west)||((north||west)&&tokens.includes('all')))throw Error('Choose a single region or all regions.');
+    if(role==='north'&&west)throw Error('West is outside the North manager scope.');
+    const region=role==='north'||north?'North':west?'West':null;
+    const cutoff=rows.reduce((v,e)=>e.date>v?e.date:v,'');
+    const month=dates[0]||shift(cutoff.slice(0,7),last?-1:0);
+    const matches=[];
+    if(/\b(order|orders|ordered)\b/.test(q))matches.push('ordered');
+    if(/\b(paid|payments|before refunds)\b/.test(q)&&!q.includes('after refunds'))matches.push('paid');
+    if(/\b(net|after refunds)\b/.test(q))matches.push('net');
+    if(matches.length>1||q.includes('gross'))throw Error('Choose one basis. Use order value, payments or net sales.');
+    const metric=matches[0]||choice;
+    if(!metric)return {clarify:true,month,region,role,cutoff};
+    if(!Object.hasOwn(metrics,metric))throw Error('Unknown metric.');
+    const params=[month+'-01',shift(month,1)+'-01'];if(region)params.push(region);
+    const sql='SELECT region, COUNT(*) AS orders,\n       SUM('+metrics[metric][2]+') AS amount\nFROM orders\nWHERE date >= ? AND date < ?'+(region?' AND region = ?':'')+'\nGROUP BY region ORDER BY region';
+    return {month,cutoff,region,role,metric,params,sql};
+  }
+  function evaluate(rows,p){
+    if(p.clarify)throw Error('Select the meaning of sales first.');
+    const groups=[];
+    for(const region of ['North','West']){
+      if(p.region&&p.region!==region)continue;
+      const part=rows.filter(r=>r.region===region&&r.date>=p.params[0]&&r.date<p.params[1]);
+      if(part.length)groups.push({region,orders:part.length,amount:part.reduce((s,r)=>s+(p.metric==='net'?r.paid-r.refund:r[p.metric]),0)});
+    }
+    return {...p,groups,total:groups.length?groups.reduce((s,r)=>s+r.amount,0):null};
+  }
+  return {parse,plan,evaluate,metrics,shift};
+})();
+if(typeof module!=='undefined')module.exports=Sales;
+</script><script>'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+function error(text=''){$('error').textContent=text;$('error').hidden=!text;}
+function guard(fn){return async(...args)=>{try{error();await fn(...args);}catch(e){error(e.message||'Operation failed. Check your input.');}};}
+function download(name,data){
+  const link=document.createElement('a'),raw=typeof data==='string'?data:JSON.stringify(data,null,2)+'\n';
+  link.href=URL.createObjectURL(new Blob([raw],{type:name.endsWith('.json')?'application/json':'text/plain;charset=utf-8'}));
+  link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1200);
+}
+function fileInput(id,fn){
+  $(id).onchange=guard(async()=>{const file=$(id).files[0];$(id).value='';if(!file)return;
+    if(file.size>1024*1024)throw Error('Choose a file up to 1 MiB.');
+    await fn((await file.text()).replace(/^\uFEFF/,''));});
+}
+$('theme').onclick=()=>document.documentElement.classList.toggle('dark');
+const currency=n=>'$'+n.toLocaleString('en-US');
+const sample=$('sample').textContent.trim();
+let rows=Sales.parse(sample),result;
+function clear(){$('export').disabled=true;result=null;$('result').replaceChildren();error();}
+const run=guard(choice=>{
+  clear();
+  const p=Sales.plan(rows,$('question').value,$('role').value,choice);
+  if(p.clarify){
+    $('result').innerHTML='<div class="empty"><h2>Which sales figure do you mean?</h2><div class="choose">'+Object.entries(Sales.metrics).map(([id,[label,hint]])=>'<button data-select="'+id+'">'+label+'<small>'+hint+'</small></button>').join('')+'</div></div>';return;
+  }
+  result=Sales.evaluate(rows,p);
+  const {groups,total}=result, [label,explain]=Sales.metrics[p.metric];
+  const max=Math.max(1,...groups.map(x=>x.amount));
+  $('result').innerHTML='<div class="split answer"><div class="stack"><div class="spread"><h2>'+label+'</h2><span class="pill good">'+p.month+' · '+(p.region||'All regions')+'</span></div><div class="big">'+(total===null?'No data':currency(total))+'</div><p class="note">'+explain+'</p><div class="bars">'+groups.map(g=>'<div class="row"><b>'+g.region+'</b><span class="muted">'+g.orders+' orders</span><b>'+currency(g.amount)+'</b></div><div class="bar"><i style="width:'+100*g.amount/max+'%"></i></div>').join('')+'</div><div class="rule fine">USD · Order date · Data through '+p.cutoff+'</div></div><div class="box soft stack"><div class="spread"><h3>Query plan</h3><span class="pill good">Read only</span></div><pre>'+esc(p.sql)+'</pre><div class="label">Bound values</div><div class="fine">'+esc(p.params.join(' · '))+'</div><p class="note">This tab evaluates the same filters locally. Run the CLI to verify the totals in SQLite.</p></div></div>';
+  $('export').disabled=false;
+});
+$('result').onclick=e=>{const c=e.target.closest('[data-select]');if(c)run(c.dataset.select);};
+$('presets').onclick=e=>{if(e.target.tagName==='BUTTON'){$('question').value=e.target.textContent;run();}};
+$('question').oninput=clear;$('question').onkeydown=e=>{if(e.key==='Enter')run();};
+$('run').onclick=()=>run();$('role').onchange=()=>run();
+$('action').onclick=()=>$('file').click();
+$('export').onclick=()=>download('sales-result.json',result);
+$('csv').onclick=()=>download('orders.csv',sample+'\n');
+function load(text,source){
+  rows=Sales.parse(text);$('source').textContent=source;
+  $('asof').textContent='Through '+rows.map(r=>r.date).sort().at(-1);
+  $('question').value='What were our net sales last month?';run();
+}
+$('reset').onclick=()=>load(sample,'Sample orders');
+fileInput('file',s=>load(s,'Local CSV'));
+load(sample,'Sample orders');
+</script></body></html>
