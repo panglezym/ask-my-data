@@ -2,7 +2,7 @@
 
 A small sales analyst that asks which number you mean before calculating it. See the metric, date range, scope and parameterized SQL behind each answer.
 
-**[Live demo](https://panglezym.github.io/ask-my-data/)** · [Download offline](https://github.com/panglezym/ask-my-data/releases/download/v0.1.0/ask-my-data.html) · [Sample orders](examples/orders.csv)
+**[Live demo](https://panglezym.github.io/ask-my-data/)** · [Download offline](https://github.com/panglezym/ask-my-data/releases/download/v0.1.1/ask-my-data.html) · [Sample orders](examples/orders.csv)
 
 ![Net sales by region with a transparent query plan](docs/preview.png)
 
@@ -42,3 +42,7 @@ Rebuild the standalone HTML with `python3 -B tools/build.py` using Python 3.9+. 
 ## License
 
 Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Commercial use requires separate permission from [panglezym](https://github.com/panglezym). [Request a commercial license](https://github.com/panglezym/ask-my-data/issues/new?title=Commercial%20license%20inquiry) with a brief, non-confidential description of the intended use.
+
+## More from the same author
+
+[Score a forecast](https://panglezym.github.io/decision-room/) · [Follow @panglezym on GitHub](https://github.com/panglezym)

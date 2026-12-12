@@ -1,2 +1,29 @@
 .ask input{flex:1;min-width:165px;padding:13px 15px;font-size:16px}.ask button{padding:13px 18px}.answer{margin-top:22px;border-top:1px solid var(--line);padding-top:20px;grid-template-columns:1.1fr 1fr}.big{font:700 47px/1.2 var(--mono);letter-spacing:-2.5px;color:var(--g)}.bars{padding:14px 0}.bars .row{justify-content:space-between;margin:12px 0 6px}.bars .bar{height:14px}.bars .bar i{background:repeating-linear-gradient(to right,var(--g) 0 11px,var(--paper) 11px 13px)}.choose{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.choose button{text-align:left;padding:16px}.choose small{display:block;margin-top:8px;font-weight:400}#result pre{font-size:13px;line-height:1.75;background:var(--paper)}#presets button{font-weight:400}.empty{padding:28px 0}.note{font-size:14px;color:var(--ink2)}
 @media(max-width:690px){.answer,.choose{grid-template-columns:1fr}.big{font-size:38px}.ask input{flex-basis:100%;font-size:14px}.ask button{padding:9px 12px}.choose button{padding:11px}}
+
+header { height:auto; min-height:72px; flex-wrap:wrap; padding-block:10px; }
+header nav { margin-left:auto }
+.visit,.visit-more { display:flex; gap:14px; align-items:center; flex-wrap:wrap; font:600 13px/1.4 var(--mono) }
+.visit { margin-left:8px; padding-left:18px; border-left:1px solid var(--edge) }
+.visit a,.visit-more a { color:var(--g); text-decoration:none; padding-block:9px }
+.visit a:hover,.visit-more a:hover { text-decoration:underline; text-underline-offset:4px }
+.visit .author { color:var(--ink) }
+.visit-more { border-top:1px dashed var(--edge); padding:10px 0; margin:0 40px; justify-content:space-between; gap:0 18px }
+@media(max-width:850px){
+  .visit-more { margin-inline:20px }
+  header { gap:4px 8px }
+  .visit { margin:0 0 0 auto; padding:0; border:0; gap:12px }
+  .visit a { font-size:12px }
+  .brand { font-size:16px }
+}
+@media(max-width:760px){
+  header { min-height:58px; padding-block:4px 10px }
+  header nav { width:100%; order:3; margin:0; justify-content:flex-end }
+  header nav button:first-child { margin-right:auto }
+  .visit-more { font-size:12px; margin-inline:14px }
+}
+@media(max-width:400px){
+  header .brand { font-size:14px }
+  .visit { gap:8px }
+  .visit a { font-size:11px }
+}
